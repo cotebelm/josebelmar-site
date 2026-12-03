@@ -1,16 +1,16 @@
 # Actualiza el PDF del CV a partir del proyecto de Overleaf.
 # Uso:  .\scripts\build_cv.ps1               (hace git pull de Overleaf y compila)
 #       .\scripts\build_cv.ps1 -NoPull       (compila lo que haya en el clon local)
-#       .\scripts\build_cv.ps1 -Application  (compila la versión para postulaciones)
+#       .\scripts\build_cv.ps1 -Application vpc  (compila la de una postulación: ifd, vpc o csd)
 #
-# Hay dos versiones del CV, ambas desde el mismo proyecto de Overleaf:
+# Versiones del CV, todas desde el mismo proyecto de Overleaf:
 #   main.tex        -> versión del sitio web, sin párrafos de resumen. Va a files\Belmar_CV.pdf.
-#   application.tex -> versión para postulaciones, con la sección Summary. NO se publica:
-#                      queda en Documents\Belmar_CV_application.pdf.
+#   application_<x>.tex -> una por postulación (ifd, vpc, csd), cada una con su Summary.
+#                      NO se publican: quedan en Documents\Belmar_CV_<x>.pdf.
 param(
     [string]$CvRepo = (Join-Path $PSScriptRoot '..\..\cv_overleaf'),
     [switch]$NoPull,
-    [switch]$Application
+    [ValidateSet('','ifd','vpc','csd')][string]$Application = ''
 )
 $ErrorActionPreference = 'Stop'
 
@@ -19,8 +19,8 @@ $cv    = (Resolve-Path $CvRepo).Path
 $build = Join-Path $env:TEMP 'cv_overleaf_build'
 
 if ($Application) {
-    $source = 'application'
-    $dest   = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Belmar_CV_application.pdf'
+    $source = "application_$Application"
+    $dest   = Join-Path ([Environment]::GetFolderPath('MyDocuments')) "Belmar_CV_$Application.pdf"
 } else {
     $source = 'main'
     $dest   = Join-Path $site 'files\Belmar_CV.pdf'

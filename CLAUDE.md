@@ -16,11 +16,14 @@ Página web personal y CV de José Belmar. Creado el 18-11-2026.
   carpeta temporal y copia el PDF a `files/Belmar_CV.pdf`, que sí se versiona
   (el CI no compila LaTeX).
 
-- **Dos versiones del CV** (desde 19-11-2026), ambas del mismo proyecto de Overleaf:
+- **Versiones del CV** (desde 02-12-2026), todas del mismo proyecto de Overleaf:
   `main.tex` es la del sitio (sin párrafos de resumen, solo "Research Fields") y es la
-  única que se publica; `application.tex` es la de postulaciones (sección "Summary"
-  con investigación y trabajo en el BID). `.\scripts\build_cv.ps1 -Application` la
-  deja en `Documents\Belmar_CV_application.pdf`; nunca va a `files/`.
+  única que se publica. Cada postulación tiene su `application_<x>.tex`, que define su
+  Summary (`\cvsummary`) y, opcionalmente, una línea de Software (`\cvsoftware`), y
+  luego incluye `main.tex`: `ifd` (IFD, enviada en nov-2026; congelada, no editar),
+  `vpc` (Economics Specialist, VPC) y `csd` (Climate & Sustainability, CSD), ambas con
+  cierre 4-dic-2026. `.\scriptsuild_cv.ps1 -Application vpc` la deja en
+  `Documents\Belmar_CV_vpc.pdf`; nunca va a `files/`.
 
 - **PDFs de papers** (desde 21-11-2026): se alojan en `files/` con nombre fijo, no en
   Drive, para que el enlace del sitio, del CV y el "Link to Latest Version" del propio
